@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostPartum Care - Sahabat Pemulihan Bunda</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-pink: #FFD1DC;
+            --sage-green: #C1E1C1;
+            --sage-text: #556B2F;
+            --danger-red: #e74c3c;
+            --safe-blue: #3498db;
+            --cream-bg: #FDFBF7;
+            --white: #FFFFFF;
+            --radius: 20px;
+            --shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--cream-bg); font-family: 'Inter', sans-serif; color: #333; padding-bottom: 90px; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+        /* HEADER */
+        header {
+            background: var(--white); padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.3rem; font-weight: 700; color: var(--sage-text); }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-box { background: white; padding: 25px; border-radius: var(--radius); width: 90%; max-width: 400px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 15px; font-family: inherit; }
+        .btn-submit { background: var(--sage-text); color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; }
+
+        /* CONTAINER */
+        .container { padding: 20px 5%; max-width: 800px; margin: 0 auto; }
+        .content-section { display: none; animation: fadeIn 0.4s; }
+        .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px; }
+        .days-badge { background: var(--primary-pink); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+
+        /* SELF CHECK LIST */
+        .check-item { display: flex; align-items: center; gap: 10px; background: #fff5f7; padding: 12px; border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem; border: 1px solid #ffe4e9; color: #c0392b; font-weight: 500; }
+        .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--danger-red); }
+        
+        /* HASIL EVALUASI STYLE */
+        #evalResult { display: none; margin-top: 20px; border-top: 2px dashed #ddd; padding-top: 20px; }
+        .result-box { padding: 15px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid; }
+        .result-danger { background: #fff0f0; border-color: var(--danger-red); }
+        .result-safe { background: #f0f9ff; border-color: var(--safe-blue); }
+        .res-title { font-weight: bold; margin-bottom: 5px; display: block; }
+        .res-desc { font-size: 0.85rem; color: #555; line-height: 1.4; margin-bottom: 8px; }
+        .res-normal { font-size: 0.8rem; color: #2ecc71; background: #e8f8f5; padding: 5px 10px; border-radius: 8px; display: inline-block; font-weight: 600; }
+
+        /* JURNAL */
+        .jurnal-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .jurnal-box { background: #f9f9f9; padding: 15px; border-radius: 15px; border: 1px solid #eee; }
+        .jurnal-box h4 { font-size: 0.85rem; margin-bottom: 10px; color: var(--sage-text); }
+        .jurnal-box select, .jurnal-box input { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ddd; }
+
+        /* MATERI LIST */
+        .topic-group { margin-bottom: 25px; }
+        .topic-title { color: var(--sage-text); margin-bottom: 10px; font-size: 1.1rem; border-left: 5px solid var(--primary-pink); padding-left: 10px; }
+        .topic-list { display: grid; gap: 10px; }
+        .topic-link {
+            display: flex; align-items: center; background: white; border: 1px solid #eee;
+            padding: 15px; border-radius: 12px; text-decoration: none; color: #444; transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .topic-link:hover { background: var(--sage-green); color: white; transform: translateX(5px); }
+        .topic-icon { width: 40px; height: 40px; background: var(--cream-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: var(--sage-text); font-size: 1.1rem; transition: 0.2s; }
+        .topic-link:hover .topic-icon { background: white; color: var(--sage-green); }
+        .topic-text { font-size: 0.9rem; font-weight: 600; }
+
+        /* BOTTOM NAV */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; height: 75px; background: white; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 15px rgba(0,0,0,0.1); z-index: 1000; }
+        .nav-item { text-align: center; color: #bbb; cursor: pointer; flex: 1; }
+        .nav-item.active { color: var(--sage-text); }
+        .nav-item i { font-size: 1.3rem; margin-bottom: 5px; display: block; }
+        .nav-item span { font-size: 0.7rem; font-weight: 600; }
+
+        /* CHATBOT */
+        .chat-float-btn { position: fixed; bottom: 90px; right: 20px; background: var(--sage-text); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; z-index: 1500; font-size: 1.5rem; }
+        .chat-window { display: none; position: fixed; bottom: 160px; right: 20px; width: 300px; height: 400px; background: white; border-radius: 20px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); z-index: 1500; flex-direction: column; overflow: hidden; border: 1px solid #eee; }
+        .chat-header { background: var(--sage-green); padding: 15px; color: var(--sage-text); font-weight: bold; display: flex; justify-content: space-between; }
+        .chat-body { flex: 1; padding: 15px; overflow-y: auto; background: #fdfdfd; font-size: 0.85rem; }
+        .chat-footer { padding: 10px; border-top: 1px solid #eee; display: flex; gap: 5px; }
+        .chat-input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="modalId">
+        <div class="modal-box">
+            <h2 style="color: var(--sage-text); margin-bottom: 5px;">Identitas Pengguna</h2>
+            <p style="font-size: 0.8rem; color: #666; margin-bottom: 20px;">Sesuaikan fitur dengan peran Anda.</p>
+            <form id="formId">
+                <input type="text" id="inName" class="form-control" placeholder="Nama Lengkap" required>
+                <select id="inRole" class="form-control">
+                    <option value="Ibu Nifas">Ibu Nifas</option>
+                    <option value="Ibu Menyusui">Ibu Menyusui</option>
+                    <option value="Mahasiswa">Mahasiswa / Umum</option>
+                </select>
+                <div id="nifasInputGroup">
+                    <label style="font-size:0.8rem; font-weight:600; margin-bottom:5px; display:block;">Hari Nifas Ke- (1-42)</label>
+                    <input type="number" id="inDay" class="form-control" min="1" max="42" value="1">
+                </div>
+                <button type="submit" class="btn-submit">Masuk ke Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">PostPartum Care</div>
+        <div id="userLabel" style="font-size: 0.8rem; background: var(--sage-green); padding: 4px 10px; border-radius: 15px; font-weight: bold; color: var(--sage-text);">Bunda</div>
+    </header>
+
+    <div class="container">
+        
+        <div id="beranda" class="content-section active">
+            <div class="card" style="text-align: center; border-bottom: 5px solid var(--primary-pink);">
+                <span class="days-badge">Hari Ke-<span id="displayDay">0</span></span>
+                <h3 style="margin-top: 15px;">Status Pemulihan</h3>
+                <p id="remindDay" style="font-size: 0.85rem; color: #777; margin-bottom: 10px;">Sisa 42 hari lagi.</p>
+                <div style="background: #eee; height: 10px; border-radius: 5px; overflow: hidden;">
+                    <div id="barProg" style="background: var(--sage-green); height: 100%; width: 0%;"></div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 15px;"><i class="fas fa-pen-fancy"></i> Pemantauan Ibu</h3>
+            <div class="card">
+                <div class="jurnal-input-grid">
+                    <div class="jurnal-box">
+                        <h4><i class="fas fa-tint"></i> Jurnal Lochea</h4>
+                        <select id="jurnalLochea">
+                            <option>Rubra (Merah)</option>
+                            <option>Sanguinolenta</option>
+                            <option>Serosa (Kuning)</option>
+                            <option>Alba (Putih)</option>
+                        </select>
+                    </div>
+                    <div class="jurnal-box">
+                        <h4><i class="fas fa-baby"></i> Laktasi</h4>
+                        <input type="number" id="jurnalAsi" placeholder="Berapa kali?">
+                    </div>
+                    <div class="jurnal-box" style="grid-column: span 2;">
+                        <h4><i class="fas fa-heart"></i> Mood</h4>
+                        <select id="jurnalMood">
+                            <option>Senang & Bersemangat</option>
+                            <option>Lelah tapi Bahagia</option>
+                            <option>Sedih / Cemas (Baby Blues?)</option>
+                            <option>Sangat Lelah / Putus Asa</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-submit" style="padding: 10px; font-size: 0.8rem;" onclick="saveJurnal()">Simpan Jurnal Hari Ini</button>
+            </div>
+
+            <h3 style="margin-bottom: 15px;"><i class="fas fa-user-md"></i> Self-Check (Tanda Bahaya)</h3>
+            <div class="card">
+                <p style="font-size:0.8rem; color:#666; margin-bottom:15px;">Centang keluhan yang Bunda rasakan saat ini:</p>
+                
+                <div class="check-item"><input type="checkbox" class="danger-check" value="0"> Perdarahan sangat banyak</div>
+                <div class="check-item"><input type="checkbox" class="danger-check" value="1"> Demam Tinggi / Menggigil</div>
+                <div class="check-item"><input type="checkbox" class="danger-check" value="2"> Cairan nifas berbau busuk</div>
+                <div class="check-item"><input type="checkbox" class="danger-check" value="3"> Sakit kepala hebat / Mata kabur</div>
+
+                <button class="btn-submit" style="background: #e74c3c;" onclick="evaluasiKondisi()">Evaluasi Kondisi</button>
+
+                <div id="evalResult"></div>
+            </div>
+        </div>
+
+        <div id="materi" class="content-section">
+            <h2 style="margin-bottom: 20px;">Edukasi & Materi Digital</h2>
+            
+            <div class="topic-group">
+                <h3 class="topic-title">1. Nifas</h3>
+                <div class="topic-list">
+                    <!-- LINK: Perawatan Luka Perinium -->
+                    <a href="https://drive.google.com/drive/folders/1kQQAooaltwLW690yFnYu23z2NodHKkvq?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-band-aid"></i></div>
+                        <span class="topic-text">Perawatan Luka Perinium</span>
+                    </a>
+                    
+                    <!-- LINK: Pemenuhan Nutrisi Ibu Nifas -->
+                    <a href="https://drive.google.com/drive/folders/11DheJ_IIiYy2V2aK9z4H7lYtNvHCdxzT?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-apple-alt"></i></div>
+                        <span class="topic-text">Pemenuhan Nutrisi Ibu Nifas</span>
+                    </a>
+                    
+                    <!-- LINK: Dukungan Psikologis -->
+                    <a href="https://drive.google.com/drive/folders/11DheJ_IIiYy2V2aK9z4H7lYtNvHCdxzT?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-brain"></i></div>
+                        <span class="topic-text">Dukungan Psikologis (Baby Blues)</span>
+                    </a>
+                    
+                    <!-- LINK: Tanda Bahaya Nifas -->
+                    <a href="https://drive.google.com/drive/folders/1nDGvk35GkdRFm8uH3U34tpQ5vdIjsEIf?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <span class="topic-text">Tanda Bahaya Nifas</span>
+                    </a>
+                    
+                    <!-- LINK: Senam Nifas -->
+                    <a href="https://drive.google.com/drive/folders/1E1Fl144Z6Pg06N9cPYqJIEfX6qRNI19N?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-walking"></i></div>
+                        <span class="topic-text">Senam Nifas</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="topic-group">
+                <h3 class="topic-title">2. Menyusui</h3>
+                <div class="topic-list">
+                    <!-- LINK: Perawatan Payudara -->
+                    <a href="https://drive.google.com/drive/folders/1CcjUABgl4YFClhXRHmxASpm7kUjQNkZI?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <span class="topic-text">Perawatan Payudara (Breast-care)</span>
+                    </a>
+                    
+                    <!-- LINK: Teknik Menyusui -->
+                    <a href="https://drive.google.com/drive/folders/1EWna1CK4LbiW-GozaLQqZ3ho0pSn2EeC?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-baby"></i></div>
+                        <span class="topic-text">Teknik Menyusui (Posisi & Pelekatan)</span>
+                    </a>
+                    
+                    <!-- LINK: Tanda Bayi Cukup ASI -->
+                    <a href="https://drive.google.com/drive/folders/1A_1DVWY1xK9tW3ghuZXA1CPoo6FXdjD5?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-check-circle"></i></div>
+                        <span class="topic-text">Tanda Bayi Cukup ASI</span>
+                    </a>
+                    
+                    <!-- LINK: Pijat Oksitosin -->
+                    <a href="https://drive.google.com/drive/folders/1nJq0KiY8qUeJUxDtuv_NpjdsFPKnohRF?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-spa"></i></div>
+                        <span class="topic-text">Pijat Oksitosin Ibu Nifas</span>
+                    </a>
+                    
+                    <!-- LINK: Perawatan Puting Lecet -->
+                    <a href="https://drive.google.com/drive/folders/19406Bndy2r4iMEiWb6CeZfs2CY_wtyJO?usp=drive_link" class="topic-link" target="_blank">
+                        <div class="topic-icon"><i class="fas fa-heart-broken"></i></div>
+                        <span class="topic-text">Perawatan Puting Susu Lecet</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="bantuan" class="content-section">
+            <div class="card" style="text-align: center;">
+                <i class="fas fa-user-nurse" style="font-size: 3rem; color: var(--sage-text);"></i>
+                <h3>Bantuan Bidan Maya</h3>
+                <p style="font-size: 0.9rem; margin: 15px 0;">Butuh konsultasi mendesak mengenai hasil Jurnal atau Self-Check Bunda?</p>
+                <a href="https://wa.me/628123456789" class="btn-submit" style="text-decoration: none; display: block;">Hubungi Bidan (WhatsApp)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-float-btn" onclick="toggleChat()"><i class="fas fa-comment-dots"></i></div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header"><span>Bidan Bot 🤖</span> <span style="cursor: pointer;" onclick="toggleChat()">✕</span></div>
+        <div class="chat-body" id="chatBody"><div class="msg bot">Halo Bunda! Ketik keluhan (darah, pusing, asi) untuk info singkat.</div></div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Tanya sesuatu..." onkeypress="handleEnter(event)">
+            <button class="chat-send" style="background:var(--sage-text); color:white; border:none; width:35px; height:35px; border-radius:50%;" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="navTo('beranda', this)"><i class="fas fa-home"></i><span>Beranda</span></div>
+        <div class="nav-item" onclick="navTo('materi', this)"><i class="fas fa-folder-open"></i><span>Materi</span></div>
+        <div class="nav-item" onclick="navTo('bantuan', this)"><i class="fas fa-headset"></i><span>Bantuan</span></div>
+    </nav>
+
+    <script>
+        // DATA EVALUASI MEDIS (BAHAYA vs NORMAL)
+        const medisData = {
+            0: {
+                title: "Risiko Hemoragi (Pendarahan Hebat)",
+                risk: "Kehilangan darah berlebih (>500ml) dapat menyebabkan syok hipovolemik, anemia berat, hingga penurunan kesadaran.",
+                normal: "Normalnya: Darah (Lochea) keluar bertahap. Merah di 1-3 hari, lalu memudar (kuning/putih). Ganti pembalut normalnya tiap 3-4 jam, bukan < 1 jam penuh."
+            },
+            1: {
+                title: "Risiko Infeksi Nifas (Sepsis)",
+                risk: "Demam >38°C disertai menggigil menandakan infeksi bakteri di rahim atau saluran kemih yang butuh antibiotik.",
+                normal: "Normalnya: Suhu tubuh 36.5 - 37.5°C. Hangat sedikit wajar saat ASI mulai deras (hari ke-3), namun tidak sampai menggigil."
+            },
+            2: {
+                title: "Risiko Endometritis (Infeksi Rahim)",
+                risk: "Cairan berbau busuk/menyengat adalah tanda bakteri berkembang biak di dalam rahim.",
+                normal: "Normalnya: Bau darah nifas itu khas (amis darah biasa), tidak menyengat atau busuk seperti nanah."
+            },
+            3: {
+                title: "Risiko Pre-eklampsia Postpartum",
+                risk: "Tekanan darah tinggi pasca melahirkan bisa menyebabkan kejang (eklampsia) atau stroke jika diabaikan.",
+                normal: "Normalnya: Pusing ringan karena kurang tidur wajar. Namun pandangan harus tetap jelas dan tidak ada nyeri ulu hati."
+            }
+        };
+
+        function evaluasiKondisi() {
+            const checks = document.querySelectorAll('.danger-check:checked');
+            const resDiv = document.getElementById('evalResult');
+            resDiv.innerHTML = ""; // Reset
+            resDiv.style.display = "block";
+
+            if(checks.length === 0) {
+                // KONDISI AMAN
+                resDiv.innerHTML = `
+                <div class="result-box result-safe">
+                    <span class="res-title" style="color:var(--safe-blue)"><i class="fas fa-check-circle"></i> Kondisi Aman</span>
+                    <p class="res-desc">Tidak ada tanda bahaya yang terdeteksi. Lanjutkan pemantauan mandiri di rumah.</p>
+                    <div class="res-normal">Tetap jaga nutrisi & istirahat ya, Bunda!</div>
+                </div>`;
+            } else {
+                // ADA BAHAYA
+                let content = `<h4 style="color:#c0392b; margin-bottom:10px;">Hasil Analisa Medis:</h4>`;
+                
+                checks.forEach(chk => {
+                    const data = medisData[chk.value];
+                    content += `
+                    <div class="result-box result-danger">
+                        <span class="res-title" style="color:#c0392b"><i class="fas fa-exclamation-circle"></i> ${data.title}</span>
+                        <p class="res-desc"><strong>Risiko Medis:</strong> ${data.risk}</p>
+                        <div class="res-normal"><i class="fas fa-leaf"></i> ${data.normal}</div>
+                    </div>`;
+                });
+
+                content += `<button onclick="window.location.href='https://wa.me/628123456789'" class="btn-submit" style="background:#c0392b; margin-top:0;">SEGERA HUBUNGI BIDAN</button>`;
+                resDiv.innerHTML = content;
+                
+                // Auto scroll ke hasil
+                resDiv.scrollIntoView({behavior: "smooth"});
+            }
+        }
+
+        // NAVIGATION
+        function navTo(id, el) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+
+        // FORM IDENTITAS
+        document.getElementById('formId').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const day = document.getElementById('inDay').value;
+            document.getElementById('modalId').style.display = 'none';
+            document.getElementById('userLabel').innerText = document.getElementById('inName').value;
+            document.getElementById('displayDay').innerText = day;
+            document.getElementById('barProg').style.width = ((day / 42) * 100) + "%";
+            document.getElementById('remindDay').innerText = `Sisa ${42 - day} hari pemulihan.`;
+        });
+
+        // SIMPAN JURNAL
+        function saveJurnal() {
+            const asi = document.getElementById('jurnalAsi').value;
+            if(!asi) { alert("Isi jumlah laktasi!"); return; }
+            alert(`Jurnal Tersimpan!\nLaktasi: ${asi}x`);
+        }
+
+        // CHATBOT
+        function toggleChat() {
+            const w = document.getElementById('chatWindow');
+            w.style.display = (w.style.display === 'flex') ? 'none' : 'flex';
+        }
+        function handleEnter(e) { if(e.key === 'Enter') sendMessage(); }
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim().toLowerCase();
+            const body = document.getElementById('chatBody');
+            if(text === "") return;
+
+            body.innerHTML += `<div class="msg user">${input.value}</div>`;
+            input.value = "";
+
+            let reply = "Maaf, saya belum mengerti. Hubungi bidan ya Bun.";
+            if(text.includes('darah')) reply = "Darah nifas (Lochea) normalnya keluar 4-6 minggu. Jika sangat banyak & bau, segera ke RS.";
+            if(text.includes('asi')) reply = "Agar ASI lancar: Pastikan pelekatan mulut bayi benar, susui sesering mungkin, & minum air putih.";
+            if(text.includes('pusing')) reply = "Pusing hebat + pandangan kabur? Awas gejala Pre-eklampsia. Cek tensi segera.";
+            
+            setTimeout(() => {
+                body.innerHTML += `<div class="msg bot">${reply}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
